@@ -248,7 +248,50 @@
                 max-width: 280px;
                 justify-content: center;
             }
-        }
+        }/* กันไม่ให้กล่องการ์ดหรือแถวปุ่มพับลงมาเรียงเป็นแนวตั้งบนจอเล็ก */
+.photo-grid,
+.cards,
+.gallery,
+.row,
+.btn-group {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+/* ถ้าแถวไหนมีแค่ 2 ปุ่ม/2 กล่อง ให้ใช้คลาส .two-cols */
+.two-cols {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+
+/* รูปและข้อความปรับขนาดตามช่อง ไม่ให้ล้นกรอบ */
+img {
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 600px) {
+  body {
+    font-size: 13px;
+  }
+
+  .photo-grid,
+  .cards,
+  .gallery {
+    gap: 6px !important;
+  }
+
+  .photo-grid p,
+  .cards p,
+  .gallery p,
+  .photo-grid span,
+  .cards span,
+  .gallery span {
+    font-size: 0.68rem !important;
+    line-height: 1.2 !important;
+  }
+}
     </style>
 </head>
 <body>
