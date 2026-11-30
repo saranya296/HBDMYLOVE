@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🩷 Sweet Pink Love Lock 🩷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top left, #fff0f5 0%, #ffd6e7 40%, #f9a8d4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            color: #9d174d;
+            padding: 20px;
+        }
+
+        /* แสงฟุ้งเรืองแสงด้านหลังกล่อง */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.45), transparent 70%);
+            top: 10%;
+            left: 15%;
+            filter: blur(40px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(251, 207, 232, 0.75), transparent 70%);
+            bottom: 8%;
+            right: 12%;
+            filter: blur(45px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-items {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            bottom: -60px;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+            opacity: 0.75;
+            filter: drop-shadow(0 4px 8px rgba(236, 72, 153, 0.25));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0.8; }
+            50% { transform: translateY(-55vh) rotate(180deg) scale(1.1); opacity: 0.9; }
+            100% { transform: translateY(-115vh) rotate(360deg) scale(0.95); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 2px solid rgba(255, 255, 255, 0.95);
+            box-shadow:
+                0 25px 60px rgba(219, 39, 119, 0.22),
+                inset 0 0 25px rgba(255, 240, 246, 0.9);
+            border-radius: 34px;
+            padding: 38px 28px;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+            animation: popIn 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .crown-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbcfe8, #f472b6);
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 6px 18px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 15px rgba(236, 72, 153, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.82) translateY(15px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #db2777, #9d174d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 6px rgba(244, 114, 182, 0.25));
+        }
+
+        p.subtitle {
+            color: #be185d;
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .passcode-display {
+            font-size: 2rem;
+            letter-spacing: 12px;
+            background: linear-gradient(145deg, #fff5f8, #ffe4ef);
+            border: 2px dashed #f472b6;
+            border-radius: 22px;
+            padding: 14px;
+            margin-bottom: 22px;
+            color: #be185d;
+            min-height: 68px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 4px 12px rgba(244, 114, 182, 0.15);
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            max-width: 285px;
+            margin: 0 auto;
+        }
+
+        .key-btn {
+            background: linear-gradient(180deg, #ffffff 0%, #fff0f6 100%);
+            border: 2px solid #fbcfe8;
+            color: #be185d;
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 14px;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 14px rgba(236, 72, 153, 0.14);
+        }
+
+        .key-btn:hover {
+            background: linear-gradient(180deg, #ffe4ef 0%, #fbcfe8 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 18px rgba(236, 72, 153, 0.25);
+        }
+
+        .key-btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #f472b6, #ec4899, #db2777) !important;
+            color: #ffffff !important;
+            border-color: #ffffff !important;
+            box-shadow: 0 8px 20px rgba(236, 72, 153, 0.38) !important;
+        }
+
+        .shake {
+            animation: shakeAnim 0.42s ease;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-items" id="floatingItems"></div>
+
+    <div class="glass-card" id="loginCard">
+        <div class="crown-badge">🎀 SPECIAL BIRTHDAY SURPRISE 🎀</div>
+        <h1>🩷 You need to enter the password first 🩷</h1>
+        <p class="subtitle">Hint: Your Birthday 4 Number (So easy!)</p>
+
+        <div class="passcode-display" id="display">_ _ _ _</div>
+
+        <div class="keypad">
+            <button class="key-btn" onclick="pressKey('1')">1</button>
+            <button class="key-btn" onclick="pressKey('2')">2</button>
+            <button class="key-btn" onclick="pressKey('3')">3</button>
+            <button class="key-btn" onclick="pressKey('4')">4</button>
+            <button class="key-btn" onclick="pressKey('5')">5</button>
+            <button class="key-btn" onclick="pressKey('6')">6</button>
+            <button class="key-btn" onclick="pressKey('7')">7</button>
+            <button class="key-btn" onclick="pressKey('8')">8</button>
+            <button class="key-btn" onclick="pressKey('9')">9</button>
+            <button class="key-btn" onclick="clearCode()" style="color:#e11d48;">Delete</button>
+            <button class="key-btn" onclick="pressKey('0')">0</button>
+            <button class="key-btn" >💖</button>
+        </div>
+
+        <p id="errorMsg" style="color: #e11d48; margin-top: 16px; font-weight: 700; min-height: 24px;"></p>
+    </div>
+
+    <script>
+        // *** ตั้งรหัสผ่าน 4 หลักตรงนี้ ***
+        const SECRET_CODE = "0112";
+        let currentInput = "";
+
+        function updateDisplay() {
+            let masked = "";
+            for (let i = 0; i < 4; i++) {
+                masked += currentInput[i] ? "🩷 " : "_ ";
+            }
+            document.getElementById("display").innerText = masked.trim();
+        }
+
+        function pressKey(num) {
+            if (currentInput.length < 4) {
+                currentInput += num;
+                updateDisplay();
+                document.getElementById("errorMsg").innerText = "";
+                if (currentInput.length === 4) {
+                    setTimeout(checkCode, 250);
+                }
+            }
+        }
+
+        function clearCode() {
+            currentInput = "";
+            updateDisplay();
+            document.getElementById("errorMsg").innerText = "";
+        }
+
+        function checkCode() {
+            if (currentInput === SECRET_CODE) {
+                document.getElementById("errorMsg").style.color = "#db2777";
+                document.getElementById("errorMsg").innerText = "Yay! The password is correct... ✨💖";
+                setTimeout(() => {
+                    window.location.href = "game.html";
+                }, 950);
+            } else {
+                const card = document.getElementById("loginCard");
+                card.classList.add("shake");
+                document.getElementById("errorMsg").style.color = "#e11d48";
+                document.getElementById("errorMsg").innerText = "Oops! That's not the right password yet...🥺";
+                setTimeout(() => {
+                    card.classList.remove("shake");
+                    clearCode();
+                }, 700);
+            }
+        }
+
+        const container = document.getElementById("floatingItems");
+        const icons = ["🩷", "🌸", "🎀", "✨", "🍓", "💐"];
+        for (let i = 0; i < 24; i++) {
+            const item = document.createElement("div");
+            item.className = "float-item";
+            item.innerText = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (Math.random() * 12 + 18) + "px";
+            item.style.animationDuration = (Math.random() * 6 + 5) + "s";
+            item.style.animationDelay = (Math.random() * 5) + "s";
+            container.appendChild(item);
+        }
+    </script>
+</body>
+</html>

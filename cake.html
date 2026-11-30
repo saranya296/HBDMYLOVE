@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎂 ปักเทียน & อธิษฐานวันเกิด 🩷</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Mali', cursive, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #fff5f8 0%, #ffd6e7 45%, #f9a8d4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            color: #9d174d;
+            padding: 20px 14px;
+            transition: background 0.7s ease;
+        }
+
+        body.lit-mood {
+            background: radial-gradient(circle at top, #fce7f3 0%, #f472b6 55%, #831843 100%);
+        }
+
+        .floating-items {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .float-item {
+            position: absolute;
+            bottom: -60px;
+            font-size: 22px;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 2.5px solid rgba(255, 255, 255, 0.98);
+            box-shadow:
+                0 28px 65px rgba(219, 39, 119, 0.25),
+                inset 0 0 30px rgba(255, 240, 246, 0.95);
+            border-radius: 36px;
+            padding: 26px 18px;
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 1;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #e11d48, #db2777, #9d174d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+        }
+
+        .counter-pill {
+            display: inline-block;
+            background: #fff0f6;
+            border: 2px solid #f9a8d4;
+            color: #be185d;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 4px 16px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .cake-arena {
+            position: relative;
+            width: 280px;
+            height: 315px;
+            margin: 2px auto 6px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .cake-svg {
+            width: 275px;
+            height: 255px;
+            overflow: visible;
+            filter: drop-shadow(0 12px 20px rgba(157, 23, 77, 0.16));
+            position: relative;
+            z-index: 2;
+        }
+
+        .candle-slot {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            pointer-events: none;
+            animation: popInCandle 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .slot-1 { left: 88px; bottom: 205px; }
+        .slot-2 { left: 130px; bottom: 205px; }
+        .slot-3 { left: 172px; bottom: 205px; }
+
+        @keyframes popInCandle {
+            0% { transform: translateY(-20px) scale(0.4); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .candle-flame {
+            width: 12px;
+            height: 20px;
+            background: radial-gradient(circle at 50% 80%, #ffffff, #fde047 45%, #fb923c 85%, #ef4444 100%);
+            border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+            box-shadow: 0 0 12px #fde047, 0 0 22px #fb923c;
+            margin-bottom: -1px;
+            opacity: 0;
+            transform: scale(0);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            animation: flameFlicker 0.5s infinite alternate;
+        }
+
+        .candle-flame.is-lit {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @keyframes flameFlicker {
+            0% { transform: scale(1) rotate(-4deg); }
+            100% { transform: scale(1.14) rotate(4deg); }
+        }
+
+        .below-cake-msg {
+            min-height: 36px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #9d174d;
+            margin: 6px 0 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lighter-dock {
+            min-height: 82px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 6px 0 10px;
+        }
+
+        /* ปุ่มไฟแช็กที่ลากได้อิสระตรงปลายนิ้ว */
+        .assistive-lighter {
+            width: 56px;
+            height: 56px;
+            border-radius: 20px;
+            background: rgba(30, 27, 46, 0.82);
+            border: 2.5px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.85rem;
+            line-height: 1;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            z-index: 9999;
+        }
+
+        .assistive-lighter.floating-finger {
+            position: fixed;
+            left: 0;
+            top: 0;
+            cursor: grabbing;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+        }
+
+        .lighter-hint {
+            font-size: 0.88rem;
+            color: #9d174d;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .pray-banner {
+            display: none;
+            background: #fff0f6;
+            border: 2px dashed #f472b6;
+            border-radius: 20px;
+            padding: 12px 16px;
+            margin: 10px 0 14px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #db2777;
+            animation: popInCandle 0.4s ease;
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #fb7185, #ec4899, #db2777);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.88);
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(236, 72, 153, 0.38);
+            transition: all 0.25s ease;
+            margin-top: 4px;
+        }
+
+        .btn-pink:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        .wind-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 150;
+            overflow: hidden;
+            display: none;
+        }
+
+        .wind-gust {
+            position: absolute;
+            left: -260px;
+            width: 240px;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), rgba(251, 207, 232, 0.85), transparent);
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+            animation: blowWind 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes blowWind {
+            0% { transform: translateX(0) translateY(0) scaleX(0.6); opacity: 0; }
+            25% { opacity: 1; }
+            100% { transform: translateX(135vw) translateY(-18px) scaleX(1.3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-items" id="floatingItems"></div>
+    <div class="wind-overlay" id="windOverlay"></div>
+
+    <div class="glass-card">
+        <h1>🎂 Your birthday cake 🩷</h1>
+        <div class="counter-pill" id="counterPill">Put the candle on!🕯️🎂</div>
+
+        <div class="cake-arena" id="cakeArena" onclick="plantCandle()">
+            <div id="candlesContainer"></div>
+
+            <svg class="cake-svg" viewBox="0 0 280 250">
+                <ellipse cx="140" cy="224" rx="122" ry="20" fill="#f3a6c8"/>
+                <rect x="131" y="238" width="18" height="6" rx="3" fill="#e08ab0"/>
+
+                <path d="M 42 154 L 42 206 C 42 226, 238 226, 238 206 L 238 154 Z" fill="#4f352e"/>
+                <path d="M 42 134 L 238 134 L 238 164
+                         Q 222 178 208 158
+                         Q 192 182 176 160
+                         Q 160 184 144 162
+                         Q 126 186 110 159
+                         Q 92 182 76 160
+                         Q 58 178 42 162 Z" fill="#f4bd28"/>
+                <ellipse cx="140" cy="134" rx="98" ry="18" fill="#f9d8d6"/>
+
+                <circle cx="56" cy="136" r="7" fill="#e56b9d"/>
+                <circle cx="88" cy="142" r="9" fill="#6ca6e8"/>
+                <circle cx="122" cy="138" r="10" fill="#7c5bb0"/>
+                <circle cx="158" cy="142" r="9.5" fill="#6ca6e8"/>
+                <circle cx="192" cy="138" r="9" fill="#7c5bb0"/>
+                <circle cx="222" cy="136" r="7" fill="#f3b6c8"/>
+
+                <path d="M 68 88 L 68 128 C 68 142, 212 142, 212 128 L 212 88 Z" fill="#4f352e"/>
+                <circle cx="84" cy="118" r="3.5" fill="#f4bd28"/>
+                <circle cx="114" cy="126" r="3.5" fill="#e56b9d"/>
+                <circle cx="144" cy="124" r="3.5" fill="#6ca6e8"/>
+                <circle cx="174" cy="126" r="3.5" fill="#8bc34a"/>
+                <circle cx="196" cy="117" r="3.5" fill="#f4bd28"/>
+
+                <path d="M 68 68 L 212 68 L 212 96
+                         Q 196 108 182 90
+                         Q 166 112 150 92
+                         Q 132 114 116 90
+                         Q 98 112 84 92
+                         Q 74 102 68 94 Z" fill="#f9d8d6"/>
+                <ellipse cx="140" cy="68" rx="72" ry="13" fill="#fce4e2"/>
+
+                <circle cx="84" cy="66" r="12" fill="#df558c"/>
+                <circle cx="106" cy="73" r="6.5" fill="#d9538f"/>
+                <circle cx="122" cy="63" r="9.5" fill="#f7c844"/>
+                <circle cx="156" cy="73" r="6.5" fill="#6ca6e8"/>
+                <circle cx="176" cy="65" r="9.5" fill="#df558c"/>
+                <circle cx="194" cy="72" r="6" fill="#f3b6c8"/>
+            </svg>
+        </div>
+
+        <div class="below-cake-msg" id="belowCakeMsg">Tap the cake to add the candles!🤎</div>
+
+        <div class="lighter-dock" id="lighterDock"></div>
+
+        <div class="pray-banner" id="prayBanner">✨ Close your eyes and make a wish first 😊✨</div>
+
+        <div id="blowArea" style="display: none;">
+            <button class="btn-pink" onclick="blowAllCandles()">🌬️ Blow out the candles😘</button>
+        </div>
+
+        <div id="goWishArea" style="display: none; margin-top: 14px;">
+            <button class="btn-pink" onclick="goToWish()" style="background: linear-gradient(135deg, #ec4899, #a855f7);">
+                Next Page 🥰💗
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const MAX_CANDLES = 3;
+        const candlesContainer = document.getElementById("candlesContainer");
+        const belowCakeMsg = document.getElementById("belowCakeMsg");
+        const lighterDock = document.getElementById("lighterDock");
+
+        const plantMessages = [
+            "I love u mak mak 🥺🩷",
+            "I love u endlessly ✨",
+            "I love u more than anyone else 😘"
+        ];
+
+        const candleSpecs = [
+            { slotClass: "slot-1", width: 14, height: 52, stripeColor: "#e6b822", baseColor: "#fff8d6" },
+            { slotClass: "slot-2", width: 16, height: 76, stripeColor: "#e56399", baseColor: "#ffe4ef" },
+            { slotClass: "slot-3", width: 14, height: 54, stripeColor: "#9575cd", baseColor: "#ede7f6" }
+        ];
+
+        let plantedCount = 0;
+        let litCount = 0;
+        let phase = "PLANT";
+        let floatingBtn = null;
+
+        function plantCandle() {
+            if (phase !== "PLANT") return;
+            if (plantedCount >= MAX_CANDLES) return;
+
+            const spec = candleSpecs[plantedCount];
+            const patternId = `stripe-${plantedCount}`;
+
+            const slot = document.createElement("div");
+            slot.className = `candle-slot ${spec.slotClass}`;
+            slot.dataset.lit = "false";
+
+            slot.innerHTML = `
+                <div class="candle-flame"></div>
+                <svg width="${spec.width}" height="${spec.height + 6}" viewBox="0 0 ${spec.width} ${spec.height + 6}" style="overflow:visible;">
+                    <defs>
+                        <pattern id="${patternId}" width="8" height="8" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+                            <rect width="8" height="8" fill="${spec.baseColor}"/>
+                            <rect width="4" height="8" fill="${spec.stripeColor}"/>
+                        </pattern>
+                    </defs>
+                    <rect x="${spec.width / 2 - 1.2}" y="0" width="2.4" height="6" rx="1" fill="#2b211e"/>
+                    <rect x="0" y="6" width="${spec.width}" height="${spec.height}" rx="${spec.width / 2}" fill="url(#${patternId})" stroke="#5c4038" stroke-width="1"/>
+                </svg>
+            `;
+
+            candlesContainer.appendChild(slot);
+            plantedCount++;
+            
+            belowCakeMsg.innerText = plantMessages[plantedCount - 1];
+
+            if (plantedCount === MAX_CANDLES) {
+                phase = "LIGHT";
+                showAssistiveLighter();
+            }
+        }
+
+        function showAssistiveLighter() {
+            lighterDock.innerHTML = `
+                <div class="assistive-lighter" id="dockLighter" title="ลากไฟแช็กไปที่ปลายเทียน">🔥</div>
+                <div class="lighter-hint">Drag the flame button to light the candles</div>
+            `;
+            const dockLighter = document.getElementById("dockLighter");
+            let isDragging = false;
+
+            function createFloatingAt(x, y) {
+                if (!floatingBtn) {
+                    floatingBtn = document.createElement("div");
+                    floatingBtn.className = "assistive-lighter floating-finger";
+                    floatingBtn.innerText = "🔥";
+                    document.body.appendChild(floatingBtn);
+                }
+                floatingBtn.style.transform = `translate3d(${x - 28}px, ${y - 28}px, 0)`;
+                checkFlameHit(x, y);
+            }
+
+            function removeFloating() {
+                if (floatingBtn) {
+                    floatingBtn.remove();
+                    floatingBtn = null;
+                }
+            }
+
+            function onStart(e) {
+                if (phase !== "LIGHT") return;
+                isDragging = true;
+                dockLighter.style.opacity = "0.25";
+                const pt = e.touches ? e.touches[0] : e;
+                createFloatingAt(pt.clientX, pt.clientY);
+            }
+
+            function onMove(e) {
+                if (!isDragging || phase !== "LIGHT") return;
+                e.preventDefault();
+                const pt = e.touches ? e.touches[0] : e;
+                createFloatingAt(pt.clientX, pt.clientY);
+            }
+
+            function onEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                dockLighter.style.opacity = "1";
+                removeFloating();
+            }
+
+            dockLighter.addEventListener("mousedown", onStart);
+            window.addEventListener("mousemove", onMove);
+            window.addEventListener("mouseup", onEnd);
+
+            dockLighter.addEventListener("touchstart", onStart, { passive: false });
+            window.addEventListener("touchmove", onMove, { passive: false });
+            window.addEventListener("touchend", onEnd);
+        }
+
+        function checkFlameHit(x, y) {
+            const slots = document.querySelectorAll(".candle-slot");
+            slots.forEach(slot => {
+                if (slot.dataset.lit === "true") return;
+                const flame = slot.querySelector(".candle-flame");
+                const rect = flame.getBoundingClientRect();
+                const fx = rect.left + rect.width / 2;
+                const fy = rect.top + rect.height / 2;
+                const dist = Math.hypot(x - fx, y - fy);
+
+                if (dist < 44) {
+                    slot.dataset.lit = "true";
+                    flame.classList.add("is-lit");
+                    litCount++;
+                    
+
+                    if (litCount === MAX_CANDLES) {
+                        onAllLit();
+                    }
+                }
+            });
+        }
+
+        function onAllLit() {
+            phase = "PRAY_BLOW";
+            if (floatingBtn) {
+                floatingBtn.remove();
+                floatingBtn = null;
+            }
+            document.body.classList.add("lit-mood");
+            lighterDock.innerHTML = `<div style="font-weight:700; color:#be185d;">💋Mwah! Mwah!💋</div>`;
+            belowCakeMsg.innerText = "";
+            document.getElementById("prayBanner").style.display = "block";
+            document.getElementById("blowArea").style.display = "block";
+        }
+
+        function blowAllCandles() {
+            if (phase !== "PRAY_BLOW") return;
+            phase = "DONE";
+
+            const windOverlay = document.getElementById("windOverlay");
+            windOverlay.innerHTML = "";
+            windOverlay.style.display = "block";
+            for (let i = 0; i < 9; i++) {
+                const gust = document.createElement("div");
+                gust.className = "wind-gust";
+                gust.style.top = (20 + Math.random() * 60) + "vh";
+                gust.style.animationDelay = (Math.random() * 0.25) + "s";
+                windOverlay.appendChild(gust);
+            }
+            setTimeout(() => {
+                windOverlay.style.display = "none";
+            }, 1050);
+
+            document.querySelectorAll(".candle-flame").forEach(f => f.classList.remove("is-lit"));
+            document.body.classList.remove("lit-mood");
+
+            document.getElementById("prayBanner").style.display = "none";
+            document.getElementById("blowArea").style.display = "none";
+            belowCakeMsg.innerText = "Phew~~ The candles are out 🌬️🩷";
+
+            confetti({
+                particleCount: 110,
+                spread: 80,
+                origin: { y: 0.6 },
+                colors: ['#f472b6', '#fbcfe8', '#fb7185', '#fde047', '#ffffff']
+            });
+
+            document.getElementById("goWishArea").style.display = "block";
+        }
+
+        function goToWish() {
+            window.location.href = "wish.html";
+        }
+
+        const container = document.getElementById("floatingItems");
+        const icons = ["🩷", "🌸", "🎂", "✨", "🎀"];
+        for (let i = 0; i < 20; i++) {
+            const item = document.createElement("div");
+            item.className = "float-item";
+            item.innerText = icons[Math.floor(Math.random() * icons.length)];
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (Math.random() * 10 + 18) + "px";
+            item.style.animationDuration = (Math.random() * 6 + 5) + "s";
+            item.style.animationDelay = (Math.random() * 5) + "s";
+            container.appendChild(item);
+        }
+    </script>
+</body>
+</html>
